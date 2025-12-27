@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Участники - Книжный клуб</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-book"></i>
+                    <span>Книжный клуб</span>
+                </a>
+
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html" class="nav-link">Главная</a></li>
+                        <li><a href="discussions.html" class="nav-link">Обсуждения</a></li>
+                        <li><a href="library.html" class="nav-link">Библиотека</a></li>
+                        <li><a href="meetings.html" class="nav-link">Встречи</a></li>
+                        <li><a href="members.html" class="nav-link active">Участники</a></li>
+                        <li><a href="about.html" class="nav-link">О клубе</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Участники клуба</h1>
+                <p class="page-subtitle">Знакомьтесь с нашим литературным сообществом</p>
+            </div>
+
+            <!-- Статистика -->
+            <div class="card mb-4">
+                <div class="grid grid-4">
+                    <div class="text-center">
+                        <div style="font-size: 2.5rem; font-weight: bold; color: var(--secondary);">48</div>
+                        <div>Участников</div>
+                    </div>
+                    <div class="text-center">
+                        <div style="font-size: 2.5rem; font-weight: bold; color: var(--secondary);">156</div>
+                        <div>Обсуждений</div>
+                    </div>
+                    <div class="text-center">
+                        <div style="font-size: 2.5rem; font-weight: bold; color: var(--secondary);">24</div>
+                        <div>Встреч</div>
+                    </div>
+                    <div class="text-center">
+                        <div style="font-size: 2.5rem; font-weight: bold; color: var(--secondary);">18</div>
+                        <div>Книг прочитано</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Поиск и фильтры -->
+            <div class="card mb-4">
+                <div class="grid grid-2">
+                    <div>
+                        <input type="text" class="form-control" id="member-search" placeholder="Поиск по имени...">
+                    </div>
+                    <div>
+                        <select class="form-control" id="member-filter">
+                            <option value="all">Все участники</option>
+                            <option value="active">Самые активные</option>
+                            <option value="new">Новые участники</option>
+                            <option value="organizers">Организаторы</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Список участников -->
+            <div class="mb-5">
+                <h2>Наши участники</h2>
+                <div class="grid grid-3" id="members-grid">
+                    <!-- Участник 1 -->
+                    <div class="card member-card" data-activity="high" data-role="organizer">
+                        <div class="text-center">
+                            <div class="avatar" style="margin: 0 auto; background: var(--secondary);">
+                                МП
+                            </div>
+                            <div class="mt-2">
+                                <span class="status status-active">Online</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-center mt-2">Мария Петрова</h3>
+                        <p class="text-center text-light">Основатель клуба</p>
+
+                        <div class="text-center mt-2">
+                            <span><i class="fas fa-comment"></i> 156 сообщений</span><br>
+                            <span><i class="fas fa-users"></i> 24 встречи</span>
+                        </div>
+
+                        <p class="text-center mt-2">Любит русскую классику и современную японскую литературу.</p>
+
+                        <div class="mt-3 text-center">
+                            <button class="btn btn-sm" onclick="BookClub.openModal('member-modal-1')">Профиль</button>
+                            <button class="btn btn-sm btn-outline ml-1"
+                                onclick="BookClub.openModal('message-modal')">Написать</button>
+                        </div>
+                    </div>
+
+                    <!-- Участник 2 -->
+                    <div class="card member-card" data-activity="high">
+                        <div class="text-center">
+                            <div class="avatar" style="margin: 0 auto; background: var(--success);">
+                                ДК
+                            </div>
+                        </div>
+
+                        <h3 class="text-center mt-2">Дмитрий Козлов</h3>
+                        <p class="text-center text-light">Активный участник</p>
+
+                        <div class="text-center mt-2">
+                            <span><i class="fas fa-comment"></i> 89 сообщений</span><br>
+                            <span><i class="fas fa-users"></i> 18 встреч</span>
+                        </div>
+
+                        <p class="text-center mt-2">Специалист по современной литературе.</p>
+
+                        <div class="mt-3 text-center">
+                            <button class="btn btn-sm" onclick="BookClub.openModal('member-modal-2')">Профиль</button>
+                            <button class="btn btn-sm btn-outline ml-1"
+                                onclick="BookClub.openModal('message-modal')">Написать</button>
+                        </div>
+                    </div>
+
+                    <!-- Участник 3 -->
+                    <div class="card member-card" data-activity="medium">
+                        <div class="text-center">
+                            <div class="avatar" style="margin: 0 auto; background: var(--warning);">
+                                АС
+                            </div>
+                        </div>
+
+                        <h3 class="text-center mt-2">Анна Сидорова</h3>
+                        <p class="text-center text-light">Рецензент</p>
+
+                        <div class="text-center mt-2">
+                            <span><i class="fas fa-comment"></i> 67 сообщений</span><br>
+                            <span><i class="fas fa-users"></i> 12 встреч</span>
+                        </div>
+
+                        <p class="text-center mt-2">Пишет рецензии на книги. Любит женскую прозу.</p>
+
+                        <div class="mt-3 text-center">
+                            <button class="btn btn-sm" onclick="BookClub.openModal('member-modal-3')">Профиль</button>
+                            <button class="btn btn-sm btn-outline ml-1"
+                                onclick="BookClub.openModal('message-modal')">Написать</button>
+                        </div>
+                    </div>
+
+                    <!-- Участник 4 -->
+                    <div class="card member-card" data-activity="high">
+                        <div class="text-center">
+                            <div class="avatar" style="margin: 0 auto; background: var(--accent);">
+                                АИ
+                            </div>
+                            <div class="mt-2">
+                                <span class="status status-active">Online</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-center mt-2">Алексей Иванов</h3>
+                        <p class="text-center text-light">Активный спикер</p>
+
+                        <div class="text-center mt-2">
+                            <span><i class="fas fa-comment"></i> 142 сообщения</span><br>
+                            <span><i class="fas fa-users"></i> 15 встреч</span>
+                        </div>
+
+                        <p class="text-center mt-2">Философ и критик. Любит глубокие дискуссии.</p>
+
+                        <div class="mt-3 text-center">
+                            <button class="btn btn-sm" onclick="BookClub.openModal('member-modal-4')">Профиль</button>
+                            <button class="btn btn-sm btn-outline ml-1"
+                                onclick="BookClub.openModal('message-modal')">Написать</button>
+                        </div>
+                    </div>
+
+                    <!-- Участник 5 -->
+                    <div class="card member-card" data-activity="medium">
+                        <div class="text-center">
+                            <div class="avatar" style="margin: 0 auto; background: #9b59b6;">
+                                ЕС
+                            </div>
+                        </div>
+
+                        <h3 class="text-center mt-2">Елена Смирнова</h3>
+                        <p class="text-center text-light">Читатель</p>
+
+                        <div class="text-center mt-2">
+                            <span><i class="fas fa-comment"></i> 45 сообщений</span><br>
+                            <span><i class="fas fa-users"></i> 8 встреч</span>
+                        </div>
+
+                        <p class="text-center mt-2">Любитель поэзии Серебряного века.</p>
+
+                        <div class="mt-3 text-center">
+                            <button class="btn btn-sm" onclick="BookClub.openModal('member-modal-5')">Профиль</button>
+                            <button class="btn btn-sm btn-outline ml-1"
+                                onclick="BookClub.openModal('message-modal')">Написать</button>
+                        </div>
+                    </div>
+
+                    <!-- Участник 6 -->
+                    <div class="card member-card" data-activity="low" data-role="new">
+                        <div class="text-center">
+                            <div class="avatar" style="margin: 0 auto; background: #1abc9c;">
+                                КМ
+                            </div>
+                            <div class="mt-2">
+                                <span class="status"
+                                    style="background: var(--warning); color: var(--text);">Новый</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-center mt-2">Кирилл Морозов</h3>
+                        <p class="text-center text-light">Новичок</p>
+
+                        <div class="text-center mt-2">
+                            <span><i class="fas fa-comment"></i> 12 сообщений</span><br>
+                            <span><i class="fas fa-users"></i> 2 встречи</span>
+                        </div>
+
+                        <p class="text-center mt-2">Интересуется научной фантастикой и фэнтези.</p>
+
+                        <div class="mt-3 text-center">
+                            <button class="btn btn-sm" onclick="BookClub.openModal('member-modal-6')">Профиль</button>
+                            <button class="btn btn-sm btn-outline ml-1"
+                                onclick="BookClub.openModal('message-modal')">Написать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn" id="load-more">
+                        <i class="fas fa-plus"></i> Показать еще участников
+                    </button>
+                </div>
+            </div>
+
+            <!-- Рейтинг активности -->
+            <section class="mb-5">
+                <h2>Рейтинг активности</h2>
+                <div class="card">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #ddd;">
+                                <th style="text-align: left; padding: 1rem;">Место</th>
+                                <th style="text-align: left; padding: 1rem;">Участник</th>
+                                <th style="text-align: left; padding: 1rem;">Сообщения</th>
+                                <th style="text-align: left; padding: 1rem;">Встречи</th>
+                                <th style="text-align: left; padding: 1rem;">Очки</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 1rem; font-weight: bold; color: var(--warning);">1</td>
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div class="avatar avatar-sm" style="background: var(--secondary);">МП</div>
+                                        <div>Мария Петрова</div>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem;">156</td>
+                                <td style="padding: 1rem;">24</td>
+                                <td style="padding: 1rem; font-weight: bold;">180</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 1rem; font-weight: bold; color: #bdc3c7;">2</td>
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div class="avatar avatar-sm" style="background: var(--accent);">АИ</div>
+                                        <div>Алексей Иванов</div>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem;">142</td>
+                                <td style="padding: 1rem;">15</td>
+                                <td style="padding: 1rem; font-weight: bold;">157</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 1rem; font-weight: bold; color: #cd7f32;">3</td>
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div class="avatar avatar-sm" style="background: var(--success);">ДК</div>
+                                        <div>Дмитрий Козлов</div>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem;">89</td>
+                                <td style="padding: 1rem;">18</td>
+                                <td style="padding: 1rem; font-weight: bold;">107</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 1rem;">4</td>
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div class="avatar avatar-sm" style="background: var(--warning);">АС</div>
+                                        <div>Анна Сидорова</div>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem;">67</td>
+                                <td style="padding: 1rem;">12</td>
+                                <td style="padding: 1rem; font-weight: bold;">79</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem;">5</td>
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div class="avatar avatar-sm" style="background: #9b59b6;">ЕС</div>
+                                        <div>Елена Смирнова</div>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem;">45</td>
+                                <td style="padding: 1rem;">8</td>
+                                <td style="padding: 1rem; font-weight: bold;">53</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Присоединиться -->
+            <section class="mb-5">
+                <div class="card text-center"
+                    style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;">
+                    <h2 style="color: white;">Хотите присоединиться?</h2>
+                    <p class="mb-4">Станьте частью нашего литературного сообщества</p>
+                    <div>
+                        <button class="btn" style="background: white; color: var(--primary);"
+                            onclick="BookClub.openModal('join-modal')">
+                            <i class="fas fa-sign-in-alt"></i> Присоединиться к клубу
+                        </button>
+                        <a href="about.html" class="btn btn-outline ml-2" style="border-color: white; color: white;">
+                            <i class="fas fa-info-circle"></i> Узнать больше о клубе
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="member-modal-1">
+        <div class="modal-content card" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>Мария Петрова</h3>
+                <button class="close-btn" data-close-modal>&times;</button>
+            </div>
+
+            <div class="text-center">
+                <div class="avatar"
+                    style="width: 100px; height: 100px; margin: 0 auto; background: var(--secondary); font-size: 2rem;">
+                    МП
+                </div>
+                <div class="mt-2">
+                    <span class="status status-active">Online</span>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <p><strong>Роль:</strong> Основатель клуба</p>
+                <p><strong>В клубе с:</strong> 2018 года</p>
+                <p><strong>Сообщений:</strong> 156</p>
+                <p><strong>Участие во встречах:</strong> 24</p>
+
+                <h4 class="mt-3">О себе</h4>
+                <p>Основатель и идейный вдохновитель клуба. Любит русскую классику и современную японскую литературу.
+                    Организует основные встречи и следит за атмосферой в клубе.</p>
+
+                <h4 class="mt-3">Любимые книги</h4>
+                <div class="mt-1">
+                    <span class="tag">"Мастер и Маргарита"</span>
+                    <span class="tag">"Норвежский лес"</span>
+                    <span class="tag">"Анна Каренина"</span>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <button class="btn" onclick="BookClub.openModal('message-modal')">
+                    <i class="fas fa-envelope"></i> Написать сообщение
+                </button>
+                <button class="btn btn-outline ml-2" data-close-modal>Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="message-modal">
+        <div class="modal-content card" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>Написать сообщение</h3>
+                <button class="close-btn" data-close-modal>&times;</button>
+            </div>
+
+            <form id="message-form">
+                <div class="form-group">
+                    <label class="form-label">Кому</label>
+                    <input type="text" class="form-control" value="Мария Петрова" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Тема</label>
+                    <input type="text" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Сообщение</label>
+                    <textarea class="form-control" rows="5" required></textarea>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn">Отправить</button>
+                    <button type="button" class="btn btn-outline ml-2" data-close-modal>Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="join-modal">
+        <div class="modal-content card" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>Присоединиться к клубу</h3>
+                <button class="close-btn" data-close-modal>&times;</button>
+            </div>
+
+            <form id="join-form">
+                <div class="form-group">
+                    <label class="form-label">Имя и фамилия</label>
+                    <input type="text" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Кратко о ваших литературных предпочтениях</label>
+                    <textarea class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Как узнали о клубе?</label>
+                    <select class="form-control">
+                        <option>От друзей</option>
+                        <option>Социальные сети</option>
+                        <option>Поиск в интернете</option>
+                        <option>Другое</option>
+                    </select>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn">Отправить заявку</button>
+                    <button type="button" class="btn btn-outline ml-2" data-close-modal>Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-overlay"></div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Книжный клуб</h3>
+                    <p>Сообщество любителей литературы с 2018 года.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="discussions.html">Обсуждения</a></li>
+                        <li><a href="library.html">Библиотека</a></li>
+                        <li><a href="meetings.html">Встречи</a></li>
+                        <li><a href="members.html">Участники</a></li>
+                        <li><a href="about.html">О клубе</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> club@bookclub.ru</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>© 2025 Книжный клуб. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Дополнительная логика для страницы участников
+        document.addEventListener('DOMContentLoaded', function () {
+            // Поиск участников
+            const searchInput = document.getElementById('member-search');
+            const filterSelect = document.getElementById('member-filter');
+            const memberCards = document.querySelectorAll('.member-card');
+            const loadMoreBtn = document.getElementById('load-more');
+
+            function filterMembers() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const filterValue = filterSelect.value;
+
+                memberCards.forEach(card => {
+                    const name = card.querySelector('h3').textContent.toLowerCase();
+                    const role = card.querySelector('.text-light').textContent.toLowerCase();
+                    const bio = card.querySelector('p:nth-of-type(2)').textContent.toLowerCase();
+
+                    // Проверка поиска
+                    const matchesSearch = searchTerm === '' ||
+                        name.includes(searchTerm) ||
+                        role.includes(searchTerm) ||
+                        bio.includes(searchTerm);
+
+                    // Проверка фильтра
+                    let matchesFilter = true;
+                    if (filterValue === 'active') {
+                        matchesFilter = card.dataset.activity === 'high';
+                    } else if (filterValue === 'new') {
+                        matchesFilter = card.dataset.role === 'new';
+                    } else if (filterValue === 'organizers') {
+                        matchesFilter = card.dataset.role === 'organizer';
+                    }
+
+                    // Показываем/скрываем карточку
+                    card.style.display = (matchesSearch && matchesFilter) ? 'block' : 'none';
+                });
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', filterMembers);
+            }
+
+            if (filterSelect) {
+                filterSelect.addEventListener('change', filterMembers);
+            }
+
+            // Кнопка "Показать еще"
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', function () {
+                    BookClub.showNotification('Загружаются дополнительные участники...', 'info');
+                    // В реальном проекте здесь была бы загрузка с сервера
+                    setTimeout(() => {
+                        BookClub.showNotification('Участники загружены!', 'success');
+                    }, 1000);
+                });
+            }
+
+            // Форма отправки сообщения
+            const messageForm = document.getElementById('message-form');
+            if (messageForm) {
+                messageForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    BookClub.showNotification('Сообщение отправлено!', 'success');
+                    BookClub.closeModal(document.getElementById('message-modal'));
+                });
+            }
+
+            // Форма присоединения
+            const joinForm = document.getElementById('join-form');
+            if (joinForm) {
+                joinForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    BookClub.showNotification('Заявка отправлена! Мы свяжемся с вами в течение 1-2 дней.', 'success');
+                    BookClub.closeModal(document.getElementById('join-modal'));
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

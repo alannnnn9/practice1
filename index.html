@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книжный клуб - Главная</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Шапка сайта -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-book"></i>
+                    <span>Книжный клуб</span>
+                </a>
+
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html" class="nav-link active">Главная</a></li>
+                        <li><a href="discussions.html" class="nav-link">Обсуждения</a></li>
+                        <li><a href="library.html" class="nav-link">Библиотека</a></li>
+                        <li><a href="meetings.html" class="nav-link">Встречи</a></li>
+                        <li><a href="members.html" class="nav-link">Участники</a></li>
+                        <li><a href="about.html" class="nav-link">О клубе</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Герой-секция -->
+            <section class="page-header">
+                <h1 class="page-title">Добро пожаловать в наш книжный клуб</h1>
+                <p class="page-subtitle">Место, где любители книг встречаются, обсуждают литературу и находят
+                    единомышленников</p>
+                <div class="mt-4">
+                    <a href="about.html" class="btn">Узнать больше</a>
+                    <a href="meetings.html" class="btn btn-outline ml-2">Ближайшие встречи</a>
+                </div>
+            </section>
+
+            <!-- Преимущества -->
+            <section class="mb-5">
+                <h2>Почему стоит присоединиться</h2>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="text-center">
+                            <i class="fas fa-comments fa-3x mb-3" style="color: var(--secondary);"></i>
+                            <h3>Живые обсуждения</h3>
+                            <p>Участвуйте в интересных дискуссиях о книгах, делитесь мнениями и открывайте новые
+                                перспективы.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="text-center">
+                            <i class="fas fa-users fa-3x mb-3" style="color: var(--secondary);"></i>
+                            <h3>Сообщество единомышленников</h3>
+                            <p>Найдите друзей, которые разделяют вашу любовь к чтению и готовы обсуждать книги часами.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="text-center">
+                            <i class="fas fa-calendar-alt fa-3x mb-3" style="color: var(--secondary);"></i>
+                            <h3>Регулярные встречи</h3>
+                            <p>Ежемесячные онлайн и офлайн встречи, книжные обмены и тематические вечера.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Последние активности -->
+            <section class="mb-5">
+                <h2>Последние активности</h2>
+
+                <div class="grid grid-2">
+                    <!-- Активные обсуждения -->
+                    <div class="card">
+                        <h3>Активные обсуждения</h3>
+                        <div id="active-discussions">
+                            <div class="mb-3 p-2" style="border-left: 3px solid var(--secondary);">
+                                <h4>Мастер и Маргарита</h4>
+                                <p class="text-light">24 участника • 156 сообщений</p>
+                                <a href="discussions.html" class="btn btn-sm">Присоединиться</a>
+                            </div>
+
+                            <div class="mb-3 p-2" style="border-left: 3px solid var(--secondary);">
+                                <h4>Современная японская литература</h4>
+                                <p class="text-light">18 участников • 89 сообщений</p>
+                                <a href="discussions.html" class="btn btn-sm">Присоединиться</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ближайшие встречи -->
+                    <div class="card">
+                        <h3>Ближайшие встречи</h3>
+                        <div id="upcoming-meetings">
+                            <div class="mb-3 p-2" style="border-left: 3px solid var(--warning);">
+                                <h4>Обсуждение: "1984"</h4>
+                                <p><i class="far fa-calendar"></i> 15 апреля • 19:00</p>
+                                <p><i class="fas fa-video"></i> Онлайн (Zoom)</p>
+                                <a href="meetings.html" class="btn btn-sm">Подробнее</a>
+                            </div>
+
+                            <div class="mb-3 p-2" style="border-left: 3px solid var(--warning);">
+                                <h4>Книжный обмен</h4>
+                                <p><i class="far fa-calendar"></i> 29 апреля • 18:30</p>
+                                <p><i class="fas fa-coffee"></i> Кафе "Читальня"</p>
+                                <a href="meetings.html" class="btn btn-sm">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Книга месяца -->
+            <section class="mb-5">
+                <h2>Книга месяца</h2>
+                <div class="card">
+                    <div class="grid grid-2">
+                        <div>
+                            <h3>"1984" Джорджа Оруэлла</h3>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="ml-1">4.8/5 (42 оценки)</span>
+                            </div>
+                            <p class="mt-3">Классическая антиутопия о тоталитарном обществе, контроле и свободе
+                                личности. Обсуждаем актуальность романа в современном мире.</p>
+                            <div class="mt-3">
+                                <span class="tag">Антиутопия</span>
+                                <span class="tag">Классика</span>
+                                <span class="tag">Политика</span>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="mb-3">
+                                <span class="status status-upcoming">Обсуждение 15 апреля</span>
+                            </div>
+                            <div class="mt-4">
+                                <a href="library.html" class="btn">Подробнее о книге</a>
+                                <a href="discussions.html" class="btn btn-outline ml-2">Обсуждение</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Присоединиться -->
+            <section class="mb-5">
+                <div class="card text-center"
+                    style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;">
+                    <h2 style="color: white;">Присоединяйтесь к нашему клубу</h2>
+                    <p class="mb-4">Станьте частью литературного сообщества уже сегодня</p>
+                    <div>
+                        <a href="members.html" class="btn"
+                            style="background: white; color: var(--primary);">Присоединиться</a>
+                        <a href="about.html" class="btn btn-outline ml-2"
+                            style="border-color: white; color: white;">Узнать больше</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Книжный клуб</h3>
+                    <p>Сообщество любителей литературы с 2018 года. Мы читаем, обсуждаем и открываем новые книги вместе.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="discussions.html">Обсуждения</a></li>
+                        <li><a href="library.html">Библиотека</a></li>
+                        <li><a href="meetings.html">Встречи</a></li>
+                        <li><a href="members.html">Участники</a></li>
+                        <li><a href="about.html">О клубе</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> club@bookclub.ru</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Книжная, 15</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>© 2025 Книжный клуб. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

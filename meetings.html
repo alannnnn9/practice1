@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Встречи - Книжный клуб</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-book"></i>
+                    <span>Книжный клуб</span>
+                </a>
+
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html" class="nav-link">Главная</a></li>
+                        <li><a href="discussions.html" class="nav-link">Обсуждения</a></li>
+                        <li><a href="library.html" class="nav-link">Библиотека</a></li>
+                        <li><a href="meetings.html" class="nav-link active">Встречи</a></li>
+                        <li><a href="members.html" class="nav-link">Участники</a></li>
+                        <li><a href="about.html" class="nav-link">О клубе</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Встречи клуба</h1>
+                <p class="page-subtitle">Расписание, архив и планирование наших встреч</p>
+            </div>
+
+            <!-- Ближайшая встреча -->
+            <section class="mb-5">
+                <h2>Ближайшая встреча</h2>
+                <div class="card" style="border-left: 5px solid var(--secondary);">
+                    <div class="grid grid-2">
+                        <div>
+                            <div
+                                style="background: var(--secondary); color: white; padding: 1rem; border-radius: var(--radius-sm); display: inline-block;">
+                                <div style="font-size: 2rem; font-weight: bold;">15</div>
+                                <div>Апреля</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3>Обсуждение: "1984" Джорджа Оруэлла</h3>
+                            <p><i class="far fa-clock"></i> 19:00 - 21:00 (МСК)</p>
+                            <p><i class="fas fa-video"></i> Онлайн (Zoom)</p>
+                            <p><i class="fas fa-users"></i> 24 участника уже присоединились</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <p><strong>О чем будем говорить:</strong> Актуальность антиутопии в современном мире, тема
+                            тотального контроля и свободы личности, сравнение с другими дистопиями.</p>
+
+                        <div class="mt-3">
+                            <button class="btn" id="rsvpBtn">
+                                <i class="fas fa-check-circle"></i> Я пойду
+                            </button>
+                            <button class="btn btn-outline ml-2" onclick="BookClub.openModal('add-to-calendar-modal')">
+                                <i class="fas fa-calendar-plus"></i> Добавить в календарь
+                            </button>
+                            <a href="discussions.html" class="btn btn-outline ml-2">
+                                <i class="fas fa-comments"></i> Предварительное обсуждение
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Календарь встреч -->
+            <section class="mb-5">
+                <h2>Календарь встреч</h2>
+                <div class="card">
+                    <div class="tabs mb-3">
+                        <button class="tab active" data-tab="april">Апрель 2024</button>
+                        <button class="tab" data-tab="may">Май 2024</button>
+                        <button class="tab" data-tab="june">Июнь 2024</button>
+                    </div>
+
+                    <div id="calendar-content">
+                        <div class="calendar-grid">
+                            <div class="calendar-week">
+                                <div class="calendar-day">Пн</div>
+                                <div class="calendar-day">Вт</div>
+                                <div class="calendar-day">Ср</div>
+                                <div class="calendar-day">Чт</div>
+                                <div class="calendar-day">Пт</div>
+                                <div class="calendar-day">Сб</div>
+                                <div class="calendar-day">Вс</div>
+                            </div>
+
+                            <div class="calendar-dates" id="calendar-dates">
+                                <!-- Динамически генерируется через JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div
+                                    style="width: 20px; height: 20px; background: var(--secondary); border-radius: 50%;">
+                                </div>
+                                <span>Встреча клуба</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 20px; height: 20px; background: var(--warning); border-radius: 50%;">
+                                </div>
+                                <span>Тематическая встреча</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 20px; height: 20px; background: #ddd; border-radius: 50%;"></div>
+                                <span>Прошедшая встреча</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Предстоящие встречи -->
+            <section class="mb-5">
+                <h2>Предстоящие встречи</h2>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <h4>22 апреля</h4>
+                                <p class="text-light">19:00 • Онлайн</p>
+                            </div>
+                            <span class="status status-upcoming">Запланирована</span>
+                        </div>
+                        <h3 class="mt-2">Современная поэзия</h3>
+                        <p>Читаем и обсуждаем современную поэзию. Каждый может принести любимое стихотворение.</p>
+                        <button class="btn btn-sm mt-2"
+                            onclick="BookClub.openModal('meeting-details-1')">Подробнее</button>
+                    </div>
+
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <h4>29 апреля</h4>
+                                <p class="text-light">18:30 • Кафе "Читальня"</p>
+                            </div>
+                            <span class="status status-upcoming">Запланирована</span>
+                        </div>
+                        <h3 class="mt-2">Книжный обмен</h3>
+                        <p>Приносите книги для обмена и делитесь своими последними литературными открытиями.</p>
+                        <button class="btn btn-sm mt-2"
+                            onclick="BookClub.openModal('meeting-details-2')">Подробнее</button>
+                    </div>
+
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <h4>6 мая</h4>
+                                <p class="text-light">19:00 • Онлайн</p>
+                            </div>
+                            <span class="status status-upcoming">Запланирована</span>
+                        </div>
+                        <h3 class="mt-2">Выбор книги на май</h3>
+                        <p>Совместно выбираем книгу для обсуждения в мае. Голосование и обсуждение предложений.</p>
+                        <button class="btn btn-sm mt-2"
+                            onclick="BookClub.openModal('meeting-details-3')">Подробнее</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Архив встреч -->
+            <section class="mb-5">
+                <h2>Архив встреч</h2>
+                <div class="card">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #ddd;">
+                                <th style="text-align: left; padding: 1rem;">Дата</th>
+                                <th style="text-align: left; padding: 1rem;">Тема</th>
+                                <th style="text-align: left; padding: 1rem;">Участники</th>
+                                <th style="text-align: left; padding: 1rem;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 1rem;">18 марта 2024</td>
+                                <td style="padding: 1rem;">"Норвежский лес" Харуки Мураками</td>
+                                <td style="padding: 1rem;">22 участника</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-outline"
+                                        onclick="BookClub.openModal('archive-1')">Материалы</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 1rem;">19 февраля 2024</td>
+                                <td style="padding: 1rem;">"Маленькие женщины" Луизы Мэй Олкотт</td>
+                                <td style="padding: 1rem;">20 участников</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-outline"
+                                        onclick="BookClub.openModal('archive-2')">Материалы</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem;">15 января 2024</td>
+                                <td style="padding: 1rem;">"Сто лет одиночества" Габриэля Гарсиа Маркеса</td>
+                                <td style="padding: 1rem;">25 участников</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-outline"
+                                        onclick="BookClub.openModal('archive-3')">Материалы</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="text-center mt-3">
+                        <button class="btn btn-outline"
+                            onclick="BookClub.showNotification('Загружается полный архив...')">
+                            <i class="fas fa-history"></i> Показать больше
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="add-to-calendar-modal">
+        <div class="modal-content card" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3>Добавить в календарь</h3>
+                <button class="close-btn" data-close-modal>&times;</button>
+            </div>
+
+            <p>Выберите способ добавления встречи в ваш календарь:</p>
+
+            <div class="mt-3">
+                <button class="btn" style="width: 100%; margin-bottom: 0.5rem;" onclick="addToCalendar('google')">
+                    <i class="fab fa-google"></i> Google Calendar
+                </button>
+                <button class="btn" style="width: 100%; margin-bottom: 0.5rem;" onclick="addToCalendar('outlook')">
+                    <i class="fas fa-envelope"></i> Outlook Calendar
+                </button>
+                <button class="btn" style="width: 100%;" onclick="addToCalendar('ical')">
+                    <i class="fas fa-download"></i> Скачать .ics файл
+                </button>
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-outline" style="width: 100%;" data-close-modal>Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="meeting-details-1">
+        <div class="modal-content card" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>Современная поэзия</h3>
+                <button class="close-btn" data-close-modal>&times;</button>
+            </div>
+
+            <p><strong>Дата:</strong> 22 апреля 2024, 19:00</p>
+            <p><strong>Формат:</strong> Онлайн (Zoom)</p>
+            <p><strong>Тип:</strong> Тематическая встреча</p>
+
+            <div class="mt-3">
+                <h4>Описание</h4>
+                <p>Встреча посвящена современной поэзии. Приглашаем всех, кто любит поэзию или хочет с ней
+                    познакомиться. Вы можете поделиться любимыми стихотворениями современных авторов.</p>
+
+                <h4 class="mt-3">Что подготовить</h4>
+                <ul>
+                    <li>1-2 любимых стихотворения современных поэтов</li>
+                    <li>Свои мысли о современной поэзии</li>
+                    <li>Рекомендации поэтов, которых стоит почитать</li>
+                </ul>
+            </div>
+
+            <div class="mt-3">
+                <button class="btn">Присоединиться</button>
+                <button class="btn btn-outline ml-2" data-close-modal>Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-overlay"></div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Книжный клуб</h3>
+                    <p>Сообщество любителей литературы с 2018 года.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="discussions.html">Обсуждения</a></li>
+                        <li><a href="library.html">Библиотека</a></li>
+                        <li><a href="meetings.html">Встречи</a></li>
+                        <li><a href="members.html">Участники</a></li>
+                        <li><a href="about.html">О клубе</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> club@bookclub.ru</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>© 2025 Книжный клуб. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Дополнительная логика для страницы встреч
+        document.addEventListener('DOMContentLoaded', function () {
+            // Инициализация календаря
+            generateCalendar('april');
+
+            // Обработка табов календаря
+            const tabs = document.querySelectorAll('.tab[data-tab]');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    const month = this.dataset.tab;
+                    generateCalendar(month);
+                });
+            });
+
+            // Кнопка RSVP
+            const rsvpBtn = document.getElementById('rsvpBtn');
+            if (rsvpBtn) {
+                rsvpBtn.addEventListener('click', function () {
+                    if (this.innerHTML.includes('Я пойду')) {
+                        this.innerHTML = '<i class="fas fa-check-circle"></i> Вы идете (25 участников)';
+                        this.style.background = 'var(--success)';
+                        BookClub.showNotification('Вы успешно зарегистрировались на встречу!', 'success');
+                    } else {
+                        this.innerHTML = '<i class="fas fa-check-circle"></i> Я пойду';
+                        this.style.background = '';
+                        BookClub.showNotification('Регистрация на встречу отменена.', 'info');
+                    }
+                });
+            }
+        });
+
+        function generateCalendar(month) {
+            const calendarDates = document.getElementById('calendar-dates');
+            if (!calendarDates) return;
+
+            calendarDates.innerHTML = '';
+
+            // Простой календарь для демонстрации
+            const days = [];
+            const today = new Date();
+
+            // Заполняем пустые дни в начале
+            for (let i = 0; i < 5; i++) {
+                days.push('<div class="calendar-date empty"></div>');
+            }
+
+            // Заполняем дни месяца
+            for (let day = 1; day <= 30; day++) {
+                let className = 'calendar-date';
+                let content = `<div>${day}</div>`;
+
+                // Отмечаем встречи
+                if (month === 'april') {
+                    if (day === 15) {
+                        className += ' meeting';
+                        content += '<div class="meeting-dot" style="background: var(--secondary);"></div>';
+                    } else if (day === 22 || day === 29) {
+                        className += ' meeting';
+                        content += '<div class="meeting-dot" style="background: var(--warning);"></div>';
+                    }
+                }
+
+                // Отмечаем сегодняшний день
+                if (month === 'april' && day === today.getDate()) {
+                    className += ' today';
+                }
+
+                days.push(`<div class="${className}">${content}</div>`);
+            }
+
+            calendarDates.innerHTML = days.join('');
+        }
+
+        function addToCalendar(provider) {
+            const providers = {
+                'google': 'Google Calendar',
+                'outlook': 'Outlook',
+                'ical': 'iCal файл'
+            };
+
+            BookClub.showNotification(`Добавлено в ${providers[provider]}`, 'success');
+            BookClub.closeModal(document.getElementById('add-to-calendar-modal'));
+        }
+    </script>
+</body>
+
+</html>

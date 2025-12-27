@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека - Книжный клуб</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-book"></i>
+                    <span>Книжный клуб</span>
+                </a>
+
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html" class="nav-link">Главная</a></li>
+                        <li><a href="discussions.html" class="nav-link">Обсуждения</a></li>
+                        <li><a href="library.html" class="nav-link active">Библиотека</a></li>
+                        <li><a href="meetings.html" class="nav-link">Встречи</a></li>
+                        <li><a href="members.html" class="nav-link">Участники</a></li>
+                        <li><a href="about.html" class="nav-link">О клубе</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Библиотека клуба</h1>
+                <p class="page-subtitle">Книги, которые мы читаем, обсудили и рекомендуем</p>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="tabs mb-4">
+                <button class="tab active" data-tab="all">Все книги</button>
+                <button class="tab" data-tab="reading">Читаем сейчас</button>
+                <button class="tab" data-tab="read">Прочитано</button>
+                <button class="tab" data-tab="recommended">Рекомендации</button>
+            </div>
+
+            <!-- Поиск -->
+            <div class="card mb-4">
+                <div class="grid grid-2">
+                    <div>
+                        <input type="text" class="form-control" id="book-search"
+                            placeholder="Поиск по названию или автору...">
+                    </div>
+                    <div>
+                        <button class="btn" id="search-btn"><i class="fas fa-search"></i> Найти</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Книги -->
+            <div class="grid grid-3" id="books-container">
+                <!-- Книга 1 -->
+                <div class="card filter-item" data-type="reading">
+                    <div class="text-center mb-3">
+                        <div class="avatar" style="background: #3498db; margin: 0 auto;">
+                            <span>ММ</span>
+                        </div>
+                    </div>
+
+                    <h3 class="text-center">Мастер и Маргарита</h3>
+                    <p class="text-center text-light">Михаил Булгаков</p>
+
+                    <div class="rating text-center mb-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span class="ml-1">4.2/5</span>
+                    </div>
+
+                    <div class="mb-3 text-center">
+                        <span class="tag">Классика</span>
+                        <span class="tag">Философия</span>
+                        <span class="status status-active mt-2">Читаем сейчас</span>
+                    </div>
+
+                    <p class="text-center">Роман о вечных вопросах добра и зла, любви и творчества в сталинской Москве.
+                    </p>
+
+                    <div class="mt-3 text-center">
+                        <button class="btn btn-sm" onclick="BookClub.openModal('book-modal-1')">Подробнее</button>
+                        <a href="discussions.html" class="btn btn-sm btn-outline ml-1">Обсуждение</a>
+                    </div>
+                </div>
+
+                <!-- Книга 2 -->
+                <div class="card filter-item" data-type="reading">
+                    <div class="text-center mb-3">
+                        <div class="avatar" style="background: #e74c3c; margin: 0 auto;">
+                            <span>1984</span>
+                        </div>
+                    </div>
+
+                    <h3 class="text-center">1984</h3>
+                    <p class="text-center text-light">Джордж Оруэлл</p>
+
+                    <div class="rating text-center mb-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="ml-1">4.8/5</span>
+                    </div>
+
+                    <div class="mb-3 text-center">
+                        <span class="tag">Антиутопия</span>
+                        <span class="tag">Политика</span>
+                        <span class="status status-upcoming mt-2">Следующая</span>
+                    </div>
+
+                    <p class="text-center">Классическая антиутопия о тоталитарном обществе, контроле и свободе.</p>
+
+                    <div class="mt-3 text-center">
+                        <button class="btn btn-sm" onclick="BookClub.openModal('book-modal-2')">Подробнее</button>
+                        <a href="meetings.html" class="btn btn-sm btn-outline ml-1">Встреча 15.04</a>
+                    </div>
+                </div>
+
+                <!-- Книга 3 -->
+                <div class="card filter-item" data-type="read">
+                    <div class="text-center mb-3">
+                        <div class="avatar" style="background: #27ae60; margin: 0 auto;">
+                            <span>НЛ</span>
+                        </div>
+                    </div>
+
+                    <h3 class="text-center">Норвежский лес</h3>
+                    <p class="text-center text-light">Харуки Мураками</p>
+
+                    <div class="rating text-center mb-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span class="ml-1">4.1/5</span>
+                    </div>
+
+                    <div class="mb-3 text-center">
+                        <span class="tag">Современная проза</span>
+                        <span class="tag">Япония</span>
+                        <span class="status status-completed mt-2">Прочитано</span>
+                    </div>
+
+                    <p class="text-center">Роман о любви, потере и взрослении в Токио 1960-х годов.</p>
+
+                    <div class="mt-3 text-center">
+                        <button class="btn btn-sm">Подробнее</button>
+                        <a href="#" class="btn btn-sm btn-outline ml-1">Архив</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Рекомендации -->
+            <div class="mt-5">
+                <h2>Рекомендации участников</h2>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>"Дом, в котором..." Мариам Петросян</h4>
+                        <p class="text-light">Рекомендует: <strong>Анна Сидорова</strong></p>
+                        <p>"Невероятная книга о детском доме, который становится миром для его обитателей. Магия,
+                            реальность и психология переплетаются невероятным образом."</p>
+                        <div class="mt-2">
+                            <span class="tag">Магический реализм</span>
+                            <span class="tag">Психология</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4>"Книжный вор" Маркуса Зусака</h4>
+                        <p class="text-light">Рекомендует: <strong>Дмитрий Козлов</strong></p>
+                        <p>"История девочки в нацистской Германии, рассказанная от лица Смерти. Невероятно трогательно и
+                            пронзительно о силе слов и книг."</p>
+                        <div class="mt-2">
+                            <span class="tag">Историческая проза</span>
+                            <span class="tag">Для взросления</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно для книги -->
+    <div class="modal" id="book-modal-1">
+        <div class="modal-content card" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Мастер и Маргарита</h3>
+                <button class="close-btn" data-close-modal>&times;</button>
+            </div>
+
+            <div class="grid grid-2">
+                <div>
+                    <div class="avatar"
+                        style="width: 150px; height: 200px; background: #3498db; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+                        <span>ММ</span>
+                    </div>
+                </div>
+
+                <div>
+                    <p><strong>Автор:</strong> Михаил Булгаков</p>
+                    <p><strong>Год:</strong> 1967</p>
+                    <p><strong>Жанр:</strong> Классика, Философия</p>
+                    <p><strong>Рейтинг клуба:</strong> 4.2/5 (24 оценки)</p>
+                    <div class="mt-2">
+                        <span class="status status-active">Читаем сейчас</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <h4>Описание</h4>
+                <p>Роман Михаила Булгакова "Мастер и Маргарита" - одно из самых значительных произведений русской
+                    литературы XX века. В романе переплетаются несколько сюжетных линий: история любви Мастера и
+                    Маргариты, сатирическое изображение московского общества 1930-х годов и ершалаимские главы о Понтии
+                    Пилате.</p>
+
+                <h4 class="mt-3">Обсуждение в клубе</h4>
+                <p>Текущее обсуждение включает 156 сообщений от 24 участников. Основные темы: образ Воланда, тема добра
+                    и зла, сатира на советское общество.</p>
+
+                <div class="mt-3">
+                    <a href="discussions.html" class="btn">Присоединиться к обсуждению</a>
+                    <button class="btn btn-outline ml-2" data-close-modal>Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-overlay"></div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Книжный клуб</h3>
+                    <p>Сообщество любителей литературы с 2018 года.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="discussions.html">Обсуждения</a></li>
+                        <li><a href="library.html">Библиотека</a></li>
+                        <li><a href="meetings.html">Встречи</a></li>
+                        <li><a href="members.html">Участники</a></li>
+                        <li><a href="about.html">О клубе</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> club@bookclub.ru</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>© 2025 Книжный клуб. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Дополнительная логика для библиотеки
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchBtn = document.getElementById('search-btn');
+            const bookSearch = document.getElementById('book-search');
+            const books = document.querySelectorAll('.filter-item');
+
+            if (searchBtn && bookSearch) {
+                searchBtn.addEventListener('click', function () {
+                    const searchTerm = bookSearch.value.toLowerCase().trim();
+
+                    books.forEach(book => {
+                        const title = book.querySelector('h3').textContent.toLowerCase();
+                        const author = book.querySelector('.text-light').textContent.toLowerCase();
+
+                        if (searchTerm === '' || title.includes(searchTerm) || author.includes(searchTerm)) {
+                            book.style.display = 'block';
+                        } else {
+                            book.style.display = 'none';
+                        }
+                    });
+                });
+
+                bookSearch.addEventListener('keyup', function (e) {
+                    if (e.key === 'Enter') {
+                        searchBtn.click();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
